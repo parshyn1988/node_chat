@@ -66,4 +66,12 @@ export class UsersService {
       throw new NotFoundException(`User with id - ${id} not found`);
     }
   }
+
+  async findByEmailWithPassword(email: string): Promise<User | null> {
+    return this.usersRepo
+      .createQueryBuilder('user')
+      .addSelect('user.passwordHash')
+      .where('user.email = :email', { email })
+      .getOne()
+  }
 }

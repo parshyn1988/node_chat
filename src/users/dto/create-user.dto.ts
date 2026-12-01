@@ -1,12 +1,11 @@
 import { ApiProperty } from '@nestjs/swagger';
 import { IsEmail, IsString, MaxLength, MinLength } from 'class-validator';
 import { Transform } from 'class-transformer';
+import { NormalizeEmail } from '@/common/decorators/normalize-email.decorator';
 
 export class CreateUserDto {
   @ApiProperty({ example: 'name@example.com' })
-  @Transform(({ value }) => {
-    return typeof value === 'string' ? value.trim().toLocaleLowerCase() : value
-  })
+  @NormalizeEmail()
   @IsEmail()
   @MaxLength(255)
   email!: string;
