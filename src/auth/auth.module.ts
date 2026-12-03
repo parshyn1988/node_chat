@@ -5,11 +5,14 @@ import { UsersModule } from '@/users/users.module';
 import { PasswordModule } from '@/common/password/password.module';
 import { JwtModule } from '@nestjs/jwt';
 import { ConfigModule, ConfigService } from '@nestjs/config';
+import { TypeOrmModule } from '@nestjs/typeorm';
+import { AuthSession } from '@/auth/entities/auth-session.entity';
 
 @Module({
   imports: [
     UsersModule,
     PasswordModule,
+    TypeOrmModule.forFeature([AuthSession]),
     JwtModule.registerAsync({
       inject: [ConfigService],
       useFactory: (config: ConfigService) => ({
